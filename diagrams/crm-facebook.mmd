@@ -1,0 +1,9 @@
+flowchart TD
+  U[User voluntarily messages Facebook Page] --> W[Future verified webhook]
+  W --> P[Capture Page-scoped ID with consent]
+  P --> G{Page token + pages_messaging + 24h window or approved exception?}
+  G -- No --> B[BLOCKED_BY_PROVIDER_POLICY]
+  G -- Yes --> O[Independent outbox]
+  O -. "future: reviewed integration" .-> S[Meta Send API]
+  S --> R[Provider ack]
+  R --> A[Audit and verified status]

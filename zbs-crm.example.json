@@ -1,0 +1,20 @@
+{
+  "enabled": false,
+  "campaign_send_enabled": false,
+  "campaign_status_lookup_enabled": false,
+  "campaign_batch_size": 8,
+  "oa_id": "YOUR_OA_ID",
+  "app_id": "YOUR_APP_ID",
+  "access_token": "PASTE_ROTATED_TOKEN_ONLY_IN_LOCAL_COPY",
+  "templates": [
+    {
+      "id": "637416",
+      "label": "Thông báo tuyển sinh_sinh viên",
+      "approved_for_phone": true,
+      "unit_price_vnd": null,
+      "name_parameter": "student_name",
+      "name_max_chars": 30
+    }
+  ],
+  "allowed_contact_ids": []
+}

@@ -1,0 +1,6 @@
+[
+  {"id":"SYN-001","full_name":"Học viên Mẫu An","recipient":"TEST_ZALO_UID_001","consent":["transactional","care","marketing"],"opted_out":false},
+  {"id":"SYN-002","full_name":"Học viên Mẫu Bình","recipient":"TEST_ZALO_UID_002","consent":["transactional"],"opted_out":false},
+  {"id":"SYN-003","full_name":"Học viên Mẫu Chi","recipient":"TEST_ZALO_UID_003","consent":["transactional","care","marketing"],"opted_out":true},
+  {"id":"SYN-004","full_name":"Học viên Mẫu Dung","recipient":"","consent":["care"],"opted_out":false}
+]

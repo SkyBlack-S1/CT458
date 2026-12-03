@@ -1,0 +1,14 @@
+{
+  "name": "cusc-zalo-personal-local",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "configure": "node configure.mjs",
+    "start": "node server.mjs",
+    "login": "node server.mjs --login-qr",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "zca-js": "2.3.0"
+  }
+}

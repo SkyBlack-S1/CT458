@@ -1,0 +1,22 @@
+flowchart TD
+  A[Synthetic registration / care / event trigger] --> B[Read synthetic contact and template]
+  B --> C{Test UID format?}
+  C -- No --> X[BLOCKED + audit]
+  C -- Yes --> D{Consent scope and no opt-out?}
+  D -- No --> X
+  D -- Yes --> E{Mock template purpose approved?}
+  E -- No --> X
+  E -- Yes --> F{Idempotency key already present?}
+  F -- Yes --> Y[DUPLICATE]
+  F -- No --> G{Local daily limit reached?}
+  G -- Yes --> X
+  G -- No --> H[Render escaped template]
+  H --> I[Persist independent outbox]
+  I --> J[Mock provider only]
+  J --> K{Mock result}
+  K -- Ack --> L[MOCK_SENT + audit]
+  K -- Timeout or rate limit --> M[RETRY_PENDING + backoff + audit]
+  K -- Permanent error --> N[MOCK_FAILED + audit]
+  M --> O{Retry due and attempts below 3?}
+  O -- Yes --> J
+  O -- No --> N

@@ -1,0 +1,14 @@
+{
+  "oa_id": "YOUR_OA_ID",
+  "app_id": "YOUR_APP_ID",
+  "access_token": "PASTE_TOKEN_ONLY_IN_LOCAL_COPY",
+  "template_id": "YOUR_APPROVED_TEMPLATE_ID",
+  "template_data": {
+    "YOUR_APPROVED_PARAMETER": "TEST_VALUE_MATCHING_THE_APPROVED_TEMPLATE"
+  },
+  "admin_phone": "YOUR_OA_OR_APP_ADMIN_PHONE",
+  "recipient_is_oa_or_app_admin": false,
+  "recipient_consented": false,
+  "template_approved_for_phone": false,
+  "environment_authorized_for_one_test": false
+}

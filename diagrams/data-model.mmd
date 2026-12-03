@@ -1,0 +1,29 @@
+erDiagram
+  SYNTHETIC_CONTACT ||--o{ MESSAGE_OUTBOX : receives
+  MESSAGE_TEMPLATE ||--o{ MESSAGE_OUTBOX : renders
+  MESSAGE_OUTBOX ||--o{ AUDIT_LOG : records
+  SYNTHETIC_CONTACT {
+    string id PK
+    string recipient_test_uid
+    string consent_scopes
+    boolean opted_out
+  }
+  MESSAGE_TEMPLATE {
+    string id PK
+    string scope
+    string classification
+    boolean approved_mock
+  }
+  MESSAGE_OUTBOX {
+    string idempotency_hash PK
+    string event_id
+    string status
+    int attempts
+    datetime created_at
+  }
+  AUDIT_LOG {
+    string message_hash FK
+    string status
+    string reason
+    datetime at
+  }

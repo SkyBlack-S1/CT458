@@ -1,0 +1,21 @@
+sequenceDiagram
+  actor Operator
+  participant CLI
+  participant CRM as SyntheticCrmAdapter
+  participant Gate as Engine
+  participant Store as JSON outbox
+  participant Mock as MockZaloProvider
+  Operator->>CLI: demo Z1 / Z2 / Z3
+  CLI->>CRM: read synthetic contact/template
+  CLI->>Gate: process synthetic event
+  Gate->>Gate: UID, consent, opt-out, scope, render
+  alt blocked
+    Gate->>Store: BLOCKED + audit
+  else eligible
+    Gate->>Store: deduplicate and persist
+    Gate->>Mock: send (no network)
+    Mock-->>Gate: MOCK_SENT or mock error
+    Gate->>Store: status + audit
+  end
+  Gate-->>CLI: record
+  CLI-->>Operator: preview and status

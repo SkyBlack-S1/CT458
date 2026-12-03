@@ -1,0 +1,5 @@
+{
+  "registration":{"scope":"transactional","classification":"ZBS_TRANSACTIONAL_CANDIDATE","approved_mock":true,"body":"Đã tiếp nhận đăng ký của {{full_name}}. Mã {{registration_code}}. Chương trình {{program_name}}."},
+  "care":{"scope":"care","classification":"ZBS_CUSTOMER_CARE_CANDIDATE","approved_mock":true,"body":"{{full_name}}, lịch tư vấn thử nghiệm lúc {{appointment_time}} tại {{location}}."},
+  "event":{"scope":"marketing","classification":"ZBS_AFTER_SALE_CANDIDATE","approved_mock":true,"body":"{{full_name}}, sự kiện thử nghiệm {{event_name}} vào {{event_date}}. Xem {{registration_link}}."}
+}

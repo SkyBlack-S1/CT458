@@ -1,0 +1,9 @@
+/runtime/
+/local/
+/.env
+/Zalo_Data.txt
+/personal/node_modules/
+/personal/automessage-npm-cache/
+/*.log
+/*secret*
+/*token*

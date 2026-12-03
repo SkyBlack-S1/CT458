@@ -1,0 +1,22 @@
+flowchart LR
+  subgraph CRM["CUSC CRM — chưa kết nối trong demo"]
+    CONTACTS[Contacts / Accounts]
+    EVENTS[Vtiger events / Workflow]
+  end
+  subgraph AUTO["AutoMessage độc lập"]
+    ADAPTER[SyntheticCrmAdapter]
+    GATE[Consent / eligibility / template]
+    OUTBOX[JSON outbox + audit]
+    PROVIDER[Provider interface]
+  end
+  EVENTS -. "future opt-in" .-> ADAPTER
+  CONTACTS -. "future controlled mapping" .-> ADAPTER
+  FIXTURE[Synthetic JSON fixtures] --> ADAPTER
+  ADAPTER --> GATE
+  GATE -- eligible --> OUTBOX
+  GATE -- blocked --> AUDIT[BLOCKED reason]
+  OUTBOX --> PROVIDER
+  PROVIDER --> MOCK[MockZaloProvider]
+  PROVIDER -. "future: verified API only" .-> REAL[ZBS/OA OpenAPI]
+  MOCK --> RESULT[MOCK_SENT / RETRY_PENDING / MOCK_FAILED]
+  REAL -. "provider ack and webhook" .-> STATUS[Verified delivery state]
